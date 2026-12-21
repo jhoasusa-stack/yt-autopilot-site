@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>J M Remodeling Pro</title>
-<meta name="claude:search" content="Website for J M Remodeling Pro LLC, an interior remodeling and handyman company in Lincolnton, North Carolina. Visitors see services (handyman repairs, kitchen cabinet installation, slat accent walls, trim and molding), drag a before and after slider, read the work process and service area, and request a free estimate. Clean modern design in white and matte black with a wood slat wall and small gold accents.">
+<meta name="claude:search" content="Website for J M Remodeling Pro LLC, an interior remodeling and handyman company in Lincolnton, North Carolina. Visitors see services (handyman repairs, kitchen cabinet installation, slat accent walls, trim and molding), drag a before and after slider, read the work process and service area, and request a free estimate. Includes a cabinet door style picker with finish colors, accent wall ideas and an FAQ. Clean modern design in white and matte black with a wood slat wall and small gold accents.">
 <meta name="description" content="Kitchen cabinet installation, accent walls, trim & molding and handyman repairs in Lincolnton, NC and Lincoln County. Free estimates. Call (980) 329-8184.">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="img/mark.png">
@@ -214,6 +214,74 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   @keyframes roll{to{transform:translateX(-50%)}}
   .compare.demo{--x:50%}
 }
+
+/* cabinet styles */
+.cab{background:var(--stone)}
+.finishes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:36px}
+.finishes>span{font-size:15px;color:var(--mute);margin-right:6px}
+.fin{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 8px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 15px Inter,sans-serif;color:var(--ink);cursor:pointer;transition:border-color .2s}
+.fin i{width:28px;height:28px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.fin[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.doors{--c:#f3f1ec;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+@media(max-width:1000px){.doors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.doors figure{margin:0;background:#fff;border-radius:14px;padding:22px 22px 16px;transition:transform .25s,box-shadow .25s}
+.doors figure:hover{transform:translateY(-4px);box-shadow:0 24px 50px -26px rgba(0,0,0,.4)}
+.door{position:relative;aspect-ratio:3/5;background:var(--c);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),0 14px 22px -14px rgba(0,0,0,.45);transition:background .4s}
+.doors.oak .door,.doors.oak .door::before{background-image:repeating-linear-gradient(92deg,rgba(90,55,20,.0) 0 7px,rgba(90,55,20,.13) 7px 8px,rgba(90,55,20,0) 8px 15px,rgba(255,240,210,.1) 15px 17px)}
+.door::before{content:"";position:absolute;inset:15% 17%;background:var(--c);box-shadow:inset 2px 3px 4px rgba(0,0,0,.28),inset -1px -1px 2px rgba(255,255,255,.35);transition:background .4s}
+.door::after{content:"";position:absolute;right:8%;top:40%;width:4px;height:22%;border-radius:2px;background:linear-gradient(90deg,#8f6a28,#f2d48f,#9c7a3c);box-shadow:1px 2px 3px rgba(0,0,0,.35)}
+.door.slim::before{inset:8% 9%}
+.door.slab::before{inset:0;box-shadow:none;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 40%)}
+.door.slab::after{right:auto;left:50%;top:6%;width:44%;height:4px;transform:translateX(-50%)}
+.door.raised::before{inset:15% 17%;border-radius:40% 40% 2px 2px/16% 16% 2px 2px;box-shadow:inset -3px -3px 6px rgba(0,0,0,.25),inset 3px 3px 6px rgba(255,255,255,.35),0 0 0 5px var(--c),0 0 0 6px rgba(0,0,0,.18)}
+.door.glass::before{background:linear-gradient(135deg,rgba(190,210,220,.85),rgba(120,140,150,.65) 55%,rgba(230,240,245,.8));box-shadow:inset 2px 3px 4px rgba(0,0,0,.35)}
+.door.bead::before{background-image:repeating-linear-gradient(90deg,transparent 0 9px,rgba(0,0,0,.16) 9px 10px,rgba(255,255,255,.25) 10px 11px)}
+.doors figcaption{margin-top:16px;font:600 15px "Inter Tight",sans-serif}
+.doors figcaption small{display:block;font:400 13px Inter,sans-serif;color:var(--mute);margin-top:2px}
+.supply{margin-top:36px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:14px;padding:26px clamp(22px,3vw,36px)}
+.supply p{max-width:62ch;color:#cfcfcb}.supply b{color:#fff;font-family:"Inter Tight",sans-serif;font-size:19px;display:block;margin-bottom:4px}
+
+/* accent wall ideas */
+.walls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.walls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.walls figure{margin:0}
+.wl{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;transition:transform .3s}
+.walls figure:hover .wl{transform:scale(1.02)}
+.wl::after{content:"";position:absolute;inset:auto 0 0;height:12%;background:#ece9e3;box-shadow:0 -3px 0 #f7f5f1,0 -4px 0 rgba(0,0,0,.15)}
+.w-slat{background:linear-gradient(180deg,rgba(255,210,150,.35),transparent 35%,rgba(0,0,0,.35)),repeating-linear-gradient(90deg,#0d0b09 0 5px,#6a4421 5px 6px,#a9773f 6px 15px,#8d5f30 15px 20px)}
+.w-bb{background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%,rgba(0,0,0,.2)),repeating-linear-gradient(90deg,#34443b 0 46px,#2a3830 46px 47px,#3f5246 47px 55px,#26332b 55px 56px)}
+.w-bb::before{content:"";position:absolute;inset:18% 0 auto;height:8px;background:#3f5246;box-shadow:0 3px 3px rgba(0,0,0,.25)}
+.w-wain{background:#8a9aa6}
+.w-wain::before{content:"";position:absolute;inset:auto 0 12% 0;height:46%;background:#f3f1ec;background-image:linear-gradient(#f3f1ec,#f3f1ec),linear-gradient(#f3f1ec,#f3f1ec);border-top:8px solid #fbfaf7;box-shadow:inset 0 0 0 0 transparent}
+.w-wain i{position:absolute;bottom:calc(12% + 9%);height:calc(46% - 18% - 8px);width:26%;box-shadow:inset 1px 1px 2px rgba(0,0,0,.25),inset -1px -1px 1px rgba(255,255,255,.9),0 0 0 3px #f3f1ec,0 0 0 4px rgba(0,0,0,.12)}
+.w-ship{background:linear-gradient(180deg,rgba(255,255,255,.2),transparent 50%,rgba(0,0,0,.08)),repeating-linear-gradient(180deg,#f4f2ed 0 30px,#c9c3b8 30px 32px)}
+.walls figcaption{margin-top:14px;font:600 16px "Inter Tight",sans-serif}
+.walls figcaption small{display:block;font:400 14px Inter,sans-serif;color:var(--mute)}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px)}
+@media(max-width:880px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font:600 19px/1.3 "Inter Tight",sans-serif;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 28px/1 Inter,sans-serif;color:var(--gold-d);transition:transform .25s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 24px;max-width:62ch}
+
+/* hero cards */
+.float{position:absolute;right:max(5vw,16px);top:62%;display:grid;gap:12px;width:min(300px,30vw)}
+.float div{background:rgba(255,255,255,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:center;color:#fff}
+.float b{display:block;font:600 16px "Inter Tight",sans-serif}
+.float small{color:#c9c9c5;font-size:13px}
+.float .mini{width:34px;height:52px;flex:none;border-radius:2px;background:#f3f1ec;position:relative;box-shadow:0 6px 12px rgba(0,0,0,.4)}
+.float .mini::before{content:"";position:absolute;inset:16% 18%;box-shadow:inset 1px 1px 2px rgba(0,0,0,.3)}
+.float .mini::after{content:"";position:absolute;right:4px;top:40%;width:2px;height:22%;background:#d9b66f}
+.float .dot{width:10px;height:10px;border-radius:50%;background:#5fd38a;box-shadow:0 0 0 5px rgba(95,211,138,.2);flex:none;margin-inline:12px}
+@media(max-width:1060px){.float{display:none}}
+@media(prefers-reduced-motion:no-preference){.float div{animation:up .9s .45s cubic-bezier(.2,.7,.2,1) both}.float div+div{animation-delay:.6s}}
+.hero h1{font-size:clamp(44px,6.6vw,92px);max-width:11ch}
 </style>
 </head>
 <body>
@@ -237,8 +305,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     </a>
     <nav aria-label="Main">
       <a href="#services">Services</a>
+      <a href="#cabinets">Cabinets</a>
       <a href="#work">Our work</a>
-      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
       <a href="#area">Service area</a>
     </nav>
     <a class="tel js-tel" href="tel:+19803298184"><svg><use href="#i-phone"/></svg><span class="js-phone">(980) 329-8184</span></a>
@@ -256,6 +325,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <span class="book" style="left:31%;width:58px;bottom:34px;background:#c09a55"></span>
       <span class="vase" style="left:72%;height:40px;width:34px;border-radius:50% 50% 6px 6px"></span>
     </div>
+  </div>
+  <div class="float" aria-hidden="true">
+    <div><span class="mini"></span><span><b>Shaker cabinets</b><small>Installed plumb &amp; level</small></span></div>
+    <div><span class="dot"></span><span><b>Booking estimates</b><small>Mon–Sat, 7am–6pm</small></span></div>
   </div>
   <div class="wrap">
     <p class="kicker">Interior remodeling &amp; handyman · Lincolnton, NC</p>
@@ -313,6 +386,37 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
 </section>
 
+
+<section class="band cab" id="cabinets">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Cabinet styles</p><h2>Pick a door. Pick a finish. We install it.</h2></div>
+      <p class="lead">The most popular door styles from Charlotte-area cabinet suppliers. Tap a finish to see every style in that color.</p>
+    </div>
+    <div class="finishes" id="fins" role="group" aria-label="Cabinet finish">
+      <span>Finish:</span>
+      <button type="button" class="fin" id="f-white" style="--sw:#f3f1ec" data-c="#f3f1ec" aria-pressed="true"><i></i>White</button>
+      <button type="button" class="fin" id="f-gray" style="--sw:#b9bbb7" data-c="#b9bbb7" aria-pressed="false"><i></i>Dove gray</button>
+      <button type="button" class="fin" id="f-sage" style="--sw:#8f9e8a" data-c="#8f9e8a" aria-pressed="false"><i></i>Sage</button>
+      <button type="button" class="fin" id="f-navy" style="--sw:#25324a" data-c="#25324a" aria-pressed="false"><i></i>Navy</button>
+      <button type="button" class="fin" id="f-black" style="--sw:#1d1d1d" data-c="#1d1d1d" aria-pressed="false"><i></i>Matte black</button>
+      <button type="button" class="fin" id="f-oak" style="--sw:#b88b57" data-c="#b88b57" data-oak="1" aria-pressed="false"><i></i>Natural oak</button>
+    </div>
+    <div class="doors" id="doors">
+      <figure><div class="door"></div><figcaption>Shaker<small>Timeless, fits any kitchen</small></figcaption></figure>
+      <figure><div class="door slim"></div><figcaption>Slim shaker<small>Modern, thin frame</small></figcaption></figure>
+      <figure><div class="door slab"></div><figcaption>Flat panel<small>Clean, minimal</small></figcaption></figure>
+      <figure><div class="door raised"></div><figcaption>Raised panel<small>Classic, traditional</small></figcaption></figure>
+      <figure><div class="door glass"></div><figcaption>Glass front<small>Show off your dishes</small></figcaption></figure>
+      <figure><div class="door bead"></div><figcaption>Beadboard<small>Farmhouse feel</small></figcaption></figure>
+    </div>
+    <div class="supply">
+      <p><b>Already bought your cabinets?</b>We install cabinets from wholesale suppliers and big-box stores, including ready-to-assemble lines. Bring your order and we'll assemble, set and finish it.</p>
+      <a class="btn btn-gold" href="#estimate">Get an install quote <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <section class="band dark ba" id="work">
   <div class="wrap">
     <div>
@@ -360,6 +464,22 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
 </section>
 
+
+<section class="band" id="walls">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Accent wall ideas</p><h2>Four looks we build most.</h2></div>
+      <p class="lead">Each one can be sized to your room, painted or stained, and paired with LED lighting.</p>
+    </div>
+    <div class="walls">
+      <figure><div class="wl w-slat"></div><figcaption>Wood slat<small>Warm, modern, great behind a TV</small></figcaption></figure>
+      <figure><div class="wl w-bb"></div><figcaption>Board &amp; batten<small>Bold color, strong lines</small></figcaption></figure>
+      <figure><div class="wl w-wain"><i style="left:6%"></i><i style="left:37%"></i><i style="left:68%"></i></div><figcaption>Wainscoting<small>Picture-frame panels, elegant</small></figcaption></figure>
+      <figure><div class="wl w-ship"></div><figcaption>Shiplap<small>Bright, coastal, farmhouse</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="process">
   <div class="wrap">
     <div class="head">
@@ -390,6 +510,20 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <h3>Worked with us? Your review helps a local business grow.</h3>
       <p>Read what neighbors say or leave your own review on our Google Business profile.</p>
       <a class="btn btn-gold" href="https://www.google.com/search?q=J+M+Remodeling+Pro+LLC+Lincolnton+NC" target="_blank" rel="noopener">See us on Google <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <div><p class="kicker">FAQ</p><h2>Questions we hear a lot.</h2><p class="lead" style="margin-top:20px">Something else on your mind? Call or text <a class="js-tel js-phone" href="tel:+19803298184">(980) 329-8184</a>.</p></div>
+    <div>
+      <details open><summary>Can you install cabinets I already bought?</summary><p>Yes. We install cabinets from wholesale suppliers, home centers and online stores, including ready-to-assemble (RTA) cabinets. We can assemble them too.</p></details>
+      <details><summary>How much does an estimate cost?</summary><p>Nothing. We come out, measure and give you a written price before any work starts.</p></details>
+      <details><summary>How long does a kitchen cabinet install take?</summary><p>It depends on the size of the kitchen and the cabinets. Most standard kitchens take a few days. We'll give you a time frame with your estimate.</p></details>
+      <details><summary>Do you take small jobs?</summary><p>Yes. Hanging a TV, fixing a door or patching drywall: we're happy to help, and it's a good time to knock out the rest of your list.</p></details>
+      <details><summary>What areas do you serve?</summary><p>Lincolnton and all of Lincoln County, plus nearby towns like Denver, Maiden, Cherryville, Gastonia and Hickory.</p></details>
     </div>
   </div>
 </section>
@@ -499,6 +633,15 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   io.observe(cmp);
 }
 
+
+
+/* cabinet finish picker */
+const doors = document.getElementById('doors');
+document.querySelectorAll('#fins .fin').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#fins .fin').forEach(x => x.setAttribute('aria-pressed', x === b));
+  doors.style.setProperty('--c', b.dataset.c);
+  doors.classList.toggle('oak', !!b.dataset.oak);
+}));
 
 /* quote form → prefilled text message */
 document.getElementById('quote').addEventListener('submit', e => {
