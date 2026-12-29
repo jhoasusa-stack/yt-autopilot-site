@@ -257,16 +257,34 @@ footer.site a{text-decoration:none;color:#d4d2cd}
 <section class="band" id="work">
   <div class="wrap">
     <div class="head">
-      <div><p class="eyebrow">Featured project</p><h2>Sage green shaker kitchen, from bare walls.</h2></div>
+      <div><p class="eyebrow">Featured project</p><h2>White shaker kitchen with brass and oak.</h2></div>
+      <p class="lead">Open walls, old plumbing and a patched floor turned into white shaker cabinets, brass pulls, a tall tile backsplash and floating oak shelves. Drag the line to compare the same wall.</p>
+    </div>
+    <div class="kit">
+      <div class="ba">
+        <img src="img/kitchen2-before.jpg" alt="Kitchen wall before: open drywall, exposed plumbing under the window" width="1200" height="1600">
+        <img class="after" src="img/kitchen2-after-sink.jpg" alt="Same wall after: white shaker cabinets, brass faucet and pulls, tile backsplash and floating oak shelves" width="1200" height="1600">
+        <span class="tag" style="left:14px">Before</span><span class="tag" style="right:14px">After</span>
+        <span class="line"></span><span class="knob" aria-hidden="true">⇆</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Before and after comparison, white kitchen">
+      </div>
+      <div class="side">
+        <figure><img src="img/kitchen2-after-range.jpg" alt="White shaker cabinets with brass pulls around the range and microwave" width="1200" height="1600" loading="lazy"><figcaption>Finished</figcaption></figure>
+        <figure><img src="img/kitchen2-after-long.jpg" alt="Long run of white base cabinets with drawers and dishwasher" width="1200" height="1600" loading="lazy"><figcaption>Finished</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="head sub">
+      <div><p class="eyebrow">Kitchen project</p><h2>Sage green shaker kitchen, from bare walls.</h2></div>
       <p class="lead">Upper and lower cabinets set level, a full-height pantry over the fridge, filler and crown, black hardware. Drag the line to see the same wall before and after.</p>
     </div>
     <div class="kit">
-      <div class="ba" id="ba">
+      <div class="ba">
         <img src="img/kitchen-before.jpg" alt="Kitchen wall before: bare drywall, plumbing stub-out and floor protection" width="1200" height="1600">
         <img class="after" src="img/kitchen-after-sink.jpg" alt="Same wall after: sage green shaker cabinets, white subway tile, sink and black faucet" width="1180" height="1350">
         <span class="tag" style="left:14px">Before</span><span class="tag" style="right:14px">After</span>
         <span class="line"></span><span class="knob" aria-hidden="true">⇆</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Before and after comparison">
+        <input type="range" min="0" max="100" value="50" aria-label="Before and after comparison, sage kitchen">
       </div>
       <div class="side">
         <figure><img src="img/kitchen-after-front.jpg" alt="Finished sage green kitchen with stainless range, microwave and fridge cabinet" width="1600" height="1242" loading="lazy"><figcaption>Finished</figcaption></figure>
@@ -449,8 +467,7 @@ dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
 dlg.addEventListener('close', () => vid.pause());
 
 /* before/after slider */
-const ba = document.getElementById('ba');
-if (ba) { const r = ba.querySelector('input'); const set = () => ba.style.setProperty('--p', r.value + '%'); r.addEventListener('input', set); set(); }
+document.querySelectorAll('.ba').forEach(ba => { const r = ba.querySelector('input'); const set = () => ba.style.setProperty('--p', r.value + '%'); r.addEventListener('input', set); set(); });
 
 /* quote form → prefilled text message */
 document.getElementById('quote').addEventListener('submit', e => {
